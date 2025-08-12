@@ -1,0 +1,65 @@
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 30px;
+    background: #f8f8fa;
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 20px;
+}
+
+input[type="text"] {
+    padding: 8px 12px;
+    font-size: 16px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    width: 260px;
+    margin-right: 8px;
+    transition: border-color 0.2s;
+}
+
+input[type="text"]:focus {
+    border-color: #888;
+    outline: none;
+}
+
+button {
+    padding: 8px 18px;
+    font-size: 16px;
+    background: #5a8dee;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: #3a6dc1;
+}
+
+#wordCloud {
+    margin-top: 30px;
+    width: 600px;
+    height: 400px;
+    border: 1px solid #ccc;
+    background: #fff;
+    display: inline-block;
+    vertical-align: top;
+    text-align: left;
+    padding: 20px;
+    overflow-y: auto;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+#wordCloud span {
+    color: #5a8dee;
+    font-weight: bold;
+    transition: color 0.2s, font-size 0.2s;
+}
+
+#wordCloud span:hover {
+    color: #e94e77;
+}

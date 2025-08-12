@@ -1,0 +1,89 @@
+
+<!-- saved from url=(0050)http://127.0.0.1:5500/%C3%A7%C3%B6z%C3%BCmler.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"></head><body>class Firma:
+    def __init__(self, kurulus_yili):
+        self.kurulus_yili = kurulus_yili
+        self.giyisiler = []
+        self.musteri_memnuniyeti = 0
+
+    def yapay_zeka_tasarim(self, musteri_bilgisi, tekrar_sayisi=0):
+        import random
+        sorun_var_mi = random.choice([False, False, True])  # %33 ihtimal sorun
+        if sorun_var_mi:
+            if tekrar_sayisi &lt; 3:
+                print(f"[SORUN] Tasarımda hata oluştu, yapay zeka tekrar deniyor ({tekrar_sayisi+1}. deneme)...")
+                return self.yapay_zeka_tasarim(musteri_bilgisi, tekrar_sayisi+1)
+            else:
+                print("[ÇÖZÜM] Tasarım üç kere denendi ama hata devam ediyor. İnsan müdahalesi gerekli.")
+                return None
+        tasarim = f"{musteri_bilgisi} için yapay zeka tasarımı başarıyla tamamlandı."
+        print(tasarim)
+        return tasarim
+
+    def calisan_inceleme(self, tasarim, revizyon_sayisi=0):
+        import random
+        onay = random.choice([True, True, False])  # %33 olasılıkla onaylanmaz
+        if onay:
+            print("Çalışanlar tasarımı inceledi ve onayladı.")
+            return True
+        else:
+            if revizyon_sayisi &lt; 2:
+                print(f"[SORUN] Çalışanlar tasarımı onaylamadı, revizyon talep ediliyor ({revizyon_sayisi+1}. revizyon)...")
+                return self.calisan_inceleme(tasarim, revizyon_sayisi+1)
+            else:
+                print("[ÇÖZÜM] İki kez revizyon yapıldı, süreç durduruluyor ve yönetim bilgilendiriliyor.")
+                return False
+
+    def giyisi_uret(self, musteri_bilgisi):
+        tasarim = self.yapay_zeka_tasarim(musteri_bilgisi)
+        if not tasarim:
+            print("Giyim üretimi durduruldu: Tasarım sorunlu, insan müdahalesi bekleniyor.")
+            return False
+
+        if not self.calisan_inceleme(tasarim):
+            print("Giyim üretimi durduruldu: Çalışan onayı alınamadı.")
+            return False
+
+        self.giyisiler.append(tasarim)
+        print("Giyim üretimi tamamlandı.")
+        return True
+
+    def musteri_memnuniyeti_guncelle(self, puan):
+        if not (0 &lt;= puan &lt;= 10):
+            print("[HATA] Geçersiz müşteri memnuniyeti puanı.")
+            return False
+        self.musteri_memnuniyeti = puan
+        if puan &lt; 5:
+            print("[SORUN] Müşteri memnuniyeti düşük! İyileştirme adımları başlatılıyor...")
+            self.iyilestirme_adimlari()
+        else:
+            print("Müşteri memnuniyeti seviyesi uygun.")
+        return True
+
+    def iyilestirme_adimlari(self):
+        print("- Müşteri geri bildirimi toplanıyor.")
+        print("- Tasarım ve üretim süreci gözden geçiriliyor.")
+        print("- Ekstra kalite kontrol yapılıyor.")
+        print("- Müşteriyle iletişim güçlendiriliyor.")
+
+    def gorevlerimiz(self):
+        print("Görevlerimiz:")
+        print("- İyi niyetle çalışmak")
+        print("- Fazladan kaçmamak")
+        print("- Müşteri memnuniyetini ön planda tutmak")
+
+
+# Örnek kullanım
+
+firma = Firma(2010)
+firma.gorevlerimiz()
+
+musteri = "Müşteri C"
+
+if firma.giyisi_uret(musteri):
+    firma.musteri_memnuniyeti_guncelle(7)
+else:
+    firma.musteri_memnuniyeti_guncelle(3)
+
+print(f"Üretilen giysiler: {firma.giyisiler}")
+print(f"Müşteri memnuniyeti: {firma.musteri_memnuniyeti}")</body></html>
